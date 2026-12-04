@@ -4,6 +4,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | First administrator
+    |--------------------------------------------------------------------------
+    |
+    | Credentials used by the school:setup command to create the first
+    | administrator account on a fresh deployment.
+    |
+    */
+
+    'admin' => [
+        'email' => env('SCHOOL_ADMIN_EMAIL'),
+        'password' => env('SCHOOL_ADMIN_PASSWORD'),
+        'name' => env('SCHOOL_ADMIN_NAME', 'School Administrator'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Date formats
     |--------------------------------------------------------------------------
     |

@@ -29,6 +29,8 @@
     --color-primary: var(--primary);
     --color-primary-foreground: var(--primary-foreground);
 
+    --color-brand: var(--brand);
+
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
 
@@ -100,6 +102,9 @@
 
     --primary: oklch(0.45 0.105 163);
     --primary-foreground: oklch(0.99 0.005 160);
+
+    /* Fixed brand tile behind the school logo, in both colour schemes. */
+    --brand: oklch(0.45 0.105 163);
 
     --secondary: oklch(0.96 0.012 160);
     --secondary-foreground: oklch(0.3 0.04 165);

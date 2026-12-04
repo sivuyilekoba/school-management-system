@@ -7,7 +7,6 @@ import {
     MessageCircle,
 } from '@lucide/vue';
 import { computed } from 'vue';
-import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { home } from '@/routes';
 
 const page = usePage();
@@ -39,15 +38,13 @@ defineProps<{
 
             <div class="relative z-10 flex items-center gap-3">
                 <div
-                    class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-foreground/10 ring-1 ring-primary-foreground/15"
+                    class="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand ring-1 ring-white/15"
                 >
                     <img
-                        v-if="school?.logo_url"
-                        :src="school.logo_url"
-                        :alt="school.name"
-                        class="size-8 rounded-md object-cover"
+                        :src="school?.logo_url || '/logo.png'"
+                        :alt="school?.name"
+                        class="size-8 object-contain"
                     />
-                    <AppLogoIcon v-else class="size-6 fill-current" />
                 </div>
                 <div class="min-w-0">
                     <p class="truncate text-base font-semibold tracking-tight">
@@ -151,15 +148,13 @@ defineProps<{
                     class="mb-10 flex items-center gap-3 lg:hidden"
                 >
                     <div
-                        class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
+                        class="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand"
                     >
                         <img
-                            v-if="school?.logo_url"
-                            :src="school.logo_url"
-                            :alt="school.name"
-                            class="size-7 rounded-md object-cover"
+                            :src="school?.logo_url || '/logo.png'"
+                            :alt="school?.name"
+                            class="size-8 object-contain"
                         />
-                        <AppLogoIcon v-else class="size-5 fill-current" />
                     </div>
                     <span class="truncate text-sm font-semibold">{{
                         schoolName
