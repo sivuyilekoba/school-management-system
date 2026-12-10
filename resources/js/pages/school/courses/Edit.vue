@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import ClassEnrolmentController from '@/actions/App/Http/Controllers/School/ClassEnrolmentController';
 import CourseForm from '@/components/CourseForm.vue';
 import type { CourseRecord } from '@/components/CourseForm.vue';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
@@ -20,9 +21,18 @@ type ClassRow = {
     students_count: number;
 };
 
-defineProps<{
+type ClassPaginator = {
+    data: ClassRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
+const props = defineProps<{
     course: CourseRecord;
-    classes: ClassRow[];
+    classes: ClassPaginator;
 }>();
 
 defineOptions({
@@ -83,7 +93,7 @@ const columns: DataTableColumn[] = [
 
             <DataTable
                 :columns="columns"
-                :rows="classes"
+                :rows="props.classes.data"
                 row-key="id"
                 caption="Classes in this course"
                 empty-title="No classes yet."
@@ -120,6 +130,15 @@ const columns: DataTableColumn[] = [
                     </td>
                 </template>
             </DataTable>
+
+            <DataPagination
+                :current-page="props.classes.current_page"
+                :last-page="props.classes.last_page"
+                :total="props.classes.total"
+                :prev-url="props.classes.prev_page_url"
+                :next-url="props.classes.next_page_url"
+                item-label="classes"
+            />
         </div>
     </div>
 </template>

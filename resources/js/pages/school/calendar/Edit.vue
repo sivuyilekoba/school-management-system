@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import SchoolYearForm from '@/components/SchoolYearForm.vue';
@@ -19,9 +20,18 @@ type TermRow = {
     end_date: string;
 };
 
-defineProps<{
+type TermPaginator = {
+    data: TermRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
+const props = defineProps<{
     year: SchoolYearRecord;
-    terms: TermRow[];
+    terms: TermPaginator;
 }>();
 
 defineOptions({
@@ -82,7 +92,7 @@ const columns: DataTableColumn[] = [
 
             <DataTable
                 :columns="columns"
-                :rows="terms"
+                :rows="props.terms.data"
                 row-key="id"
                 caption="Terms in this school year"
                 empty-title="No terms yet."
@@ -106,6 +116,15 @@ const columns: DataTableColumn[] = [
                     </td>
                 </template>
             </DataTable>
+
+            <DataPagination
+                :current-page="props.terms.current_page"
+                :last-page="props.terms.last_page"
+                :total="props.terms.total"
+                :prev-url="props.terms.prev_page_url"
+                :next-url="props.terms.next_page_url"
+                item-label="terms"
+            />
         </div>
     </div>
 </template>

@@ -83,14 +83,14 @@ class CourseController extends Controller
                 ->with('staff:id,first_name,surname,preferred_name')
                 ->withCount('students')
                 ->orderBy('name')
-                ->get()
-                ->map(fn (CourseClass $class): array => [
+                ->paginate(15, ['*'], 'classes_page')
+                ->withQueryString()
+                ->through(fn (CourseClass $class): array => [
                     'id' => $class->id,
                     'name' => $class->name,
                     'teacher' => $class->staff?->displayName(),
                     'students_count' => $class->students_count,
-                ])
-                ->all(),
+                ]),
         ]);
     }
 

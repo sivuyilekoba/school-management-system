@@ -20,8 +20,9 @@ class TimetablePeriodController extends Controller
         $periods = TimetablePeriod::query()
             ->withCount('entries')
             ->orderBy('start_time')
-            ->get()
-            ->map(fn (TimetablePeriod $period): array => [
+            ->paginate(15)
+            ->withQueryString()
+            ->through(fn (TimetablePeriod $period): array => [
                 'id' => $period->id,
                 'name' => $period->name,
                 'start_time' => $period->start_time,

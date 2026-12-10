@@ -2,6 +2,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import ClassEnrolmentController from '@/actions/App/Http/Controllers/School/ClassEnrolmentController';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import SearchForm from '@/components/SearchForm.vue';
@@ -16,14 +17,23 @@ type StudentRow = {
     family: string | null;
 };
 
+type StudentPaginator = {
+    data: StudentRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
 const props = defineProps<{
     courseClass: {
         id: number;
         course_id: number;
         name: string;
     };
-    enrolled: StudentRow[];
-    available: StudentRow[];
+    enrolled: StudentPaginator;
+    available: StudentPaginator;
     search: string;
 }>();
 
@@ -121,7 +131,7 @@ function remove(student: StudentRow): void {
 
         <DataTable
             :columns="enrolledColumns"
-            :rows="enrolled"
+            :rows="props.enrolled.data"
             row-key="id"
             caption="Enrolled students"
             empty-title="No students enrolled yet."
@@ -151,6 +161,15 @@ function remove(student: StudentRow): void {
             </template>
         </DataTable>
 
+        <DataPagination
+            :current-page="props.enrolled.current_page"
+            :last-page="props.enrolled.last_page"
+            :total="props.enrolled.total"
+            :prev-url="props.enrolled.prev_page_url"
+            :next-url="props.enrolled.next_page_url"
+            item-label="enrolled students"
+        />
+
         <div v-if="canEnrol" class="flex flex-col gap-4">
             <div class="space-y-1">
                 <h2 class="text-lg font-semibold">Add students</h2>
@@ -168,7 +187,7 @@ function remove(student: StudentRow): void {
 
             <DataTable
                 :columns="availableColumns"
-                :rows="available"
+                :rows="props.available.data"
                 row-key="id"
                 caption="Students available to enrol"
                 :empty-title="
@@ -205,6 +224,15 @@ function remove(student: StudentRow): void {
                     </td>
                 </template>
             </DataTable>
+
+            <DataPagination
+                :current-page="props.available.current_page"
+                :last-page="props.available.last_page"
+                :total="props.available.total"
+                :prev-url="props.available.prev_page_url"
+                :next-url="props.available.next_page_url"
+                item-label="available students"
+            />
         </div>
     </div>
 </template>

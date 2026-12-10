@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\MessageReceived;
 use App\Http\Requests\StoreMessageRequest;
 use App\Models\Message;
 use App\Models\User;
+use Illuminate\Broadcasting\Channel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -129,7 +131,7 @@ class MessageController extends Controller
             ->whereNull('read_at')
             ->update(['read_at' => now()]);
 
-        $messages = Message::query()
+        $messages = fn (): Collection => Message::query()
             ->between($currentUser, $user)
             ->orderBy('created_at')
             ->orderBy('id')
@@ -149,7 +151,11 @@ class MessageController extends Controller
                 'name' => $user->name,
                 'email' => $user->email,
             ],
-            'messages' => $messages,
+            'messages' => Inertia::live(
+                $messages,
+                on: new MessageReceived($currentUser->id),
+                channel: new Channel('messages.'.$currentUser->id),
+            ),
             'canReply' => $currentUser->canMessage($user),
         ]);
     }

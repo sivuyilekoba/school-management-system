@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\School\SaveAttendanceRequest;
 use App\Models\AttendanceRecord;
 use App\Models\AttendanceRegister;
+use App\Models\Course;
 use App\Models\CourseClass;
 use App\Models\Student;
 use Carbon\CarbonImmutable;
@@ -29,21 +30,26 @@ class AttendanceController extends Controller
         $classes = CourseClass::query()
             ->with(['course:id,name', 'staff:id,first_name,surname,preferred_name'])
             ->withCount('students')
-            ->get()
-            ->sortBy(fn (CourseClass $courseClass): string => $courseClass->displayName())
-            ->values();
+            ->orderBy(
+                Course::query()
+                    ->select('name')
+                    ->whereColumn('courses.id', 'course_classes.course_id'),
+            )
+            ->orderBy('course_classes.name')
+            ->paginate(15)
+            ->withQueryString();
 
         $registers = AttendanceRegister::query()
             ->whereDate('date', $date->toDateString())
-            ->whereIn('course_class_id', $classes->modelKeys())
+            ->whereIn('course_class_id', $classes->getCollection()->modelKeys())
             ->with('records:id,attendance_register_id,status')
             ->get()
             ->keyBy('course_class_id');
 
         return Inertia::render('school/attendance/Index', [
             'date' => $date->toDateString(),
-            'classes' => $classes
-                ->map(function (CourseClass $courseClass) use ($registers): array {
+            'classes' => $classes->through(
+                function (CourseClass $courseClass) use ($registers): array {
                     $register = $registers->get($courseClass->id);
 
                     return [
@@ -56,8 +62,8 @@ class AttendanceController extends Controller
                             $register instanceof AttendanceRegister ? $register->records : collect(),
                         ),
                     ];
-                })
-                ->values(),
+                },
+            ),
         ]);
     }
 

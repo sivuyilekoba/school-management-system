@@ -1,4 +1,4 @@
-# School Management System
+# RibbonEdu
 
 A single-school management system built with Laravel 13, Inertia.js v3, Vue 3 and Tailwind CSS v4. It covers the core day-to-day school workflows: people and user accounts, the academic calendar, curriculum, class timetables, attendance registers, assessments, report cards, announcements, direct messages, and a read-only portal for students and families.
 
@@ -24,13 +24,13 @@ The application uses email-only login, a role and permission matrix, and a respo
 
 ## Requirements
 
-| Requirement | Version |
-| --- | --- |
-| PHP | 8.3 or newer (8.4 recommended) |
-| Composer | 2.x |
-| Node.js | 22 or newer |
-| npm | Included with Node.js |
-| Database | SQLite (default), MySQL 8+, or PostgreSQL |
+| Requirement | Version                                   |
+| ----------- | ----------------------------------------- |
+| PHP         | 8.3 or newer (8.4 recommended)            |
+| Composer    | 2.x                                       |
+| Node.js     | 22 or newer                               |
+| npm         | Included with Node.js                     |
+| Database    | SQLite (default), MySQL 8+, or PostgreSQL |
 
 Required PHP extensions: `pdo_sqlite` (or `pdo_mysql` / `pdo_pgsql`), `mbstring`, `openssl`, `dom`, `fileinfo`, `curl`, and `zip`. The `dom` extension is needed for PDF export and `zip` for spreadsheet export.
 
@@ -77,42 +77,42 @@ cd school-management-system
 
 1. **Install PHP dependencies**
 
-   ```bash
-   composer install
-   ```
+    ```bash
+    composer install
+    ```
 
-   `composer install` copies `.env.example` to `.env` for you on a fresh clone. If it does not, create it manually:
+    `composer install` copies `.env.example` to `.env` for you on a fresh clone. If it does not, create it manually:
 
-   ```bash
-   cp .env.example .env
-   ```
+    ```bash
+    cp .env.example .env
+    ```
 
-   On Windows PowerShell: `Copy-Item .env.example .env`
+    On Windows PowerShell: `Copy-Item .env.example .env`
 
 2. **Generate the application key**
 
-   ```bash
-   php artisan key:generate
-   ```
+    ```bash
+    php artisan key:generate
+    ```
 
 3. **Prepare the database** — create `database/database.sqlite` as shown in the shortcut section above, then run:
 
-   ```bash
-   php artisan migrate
-   ```
+    ```bash
+    php artisan migrate
+    ```
 
 4. **Seed the demo data**
 
-   ```bash
-   php artisan db:seed
-   ```
+    ```bash
+    php artisan db:seed
+    ```
 
 5. **Install and build the frontend**
 
-   ```bash
-   npm install
-   npm run build
-   ```
+    ```bash
+    npm install
+    npm run build
+    ```
 
 ## Database setup
 
@@ -206,11 +206,11 @@ Serve the `public/` directory with your web server. If you see `Unable to locate
 
 Available after seeding with `APP_ENV=local`. The password is `password` for all accounts.
 
-| Role | Email | Notes |
-| --- | --- | --- |
-| Administrator | `admin@example.com` | Full access, including the permission matrix |
-| Student | `student@example.com` | Linked to a demo student record |
-| Parent | `parent@example.com` | Linked to one demo family |
+| Role          | Email                 | Notes                                        |
+| ------------- | --------------------- | -------------------------------------------- |
+| Administrator | `admin@example.com`   | Full access, including the permission matrix |
+| Student       | `student@example.com` | Linked to a demo student record              |
+| Parent        | `parent@example.com`  | Linked to one demo family                    |
 
 Additional staff accounts (including teachers) are created by an administrator under **Users**. No teacher demo login is seeded.
 
@@ -218,28 +218,28 @@ Roles other than Administrator start with **no permissions**. An administrator c
 
 ## Project structure
 
-| Path | Purpose |
-| --- | --- |
-| `app/` | Models, controllers, form requests, enums and services |
-| `routes/` | Web routes split by area (`school.php`, `portal.php`, `messages.php`, ...) |
-| `resources/js/pages/` | Inertia/Vue pages, grouped by `school/`, `portal/` and `messages/` |
-| `resources/js/components/` | Shared UI components (tables, forms, layouts, status badges) |
-| `database/migrations/` | Schema migrations |
-| `database/seeders/` | Roles, permissions, settings and local demo data |
-| `config/permissions.php` | Permission catalogue shown in the permission matrix |
-| `tests/` | Pest feature tests |
+| Path                       | Purpose                                                                    |
+| -------------------------- | -------------------------------------------------------------------------- |
+| `app/`                     | Models, controllers, form requests, enums and services                     |
+| `routes/`                  | Web routes split by area (`school.php`, `portal.php`, `messages.php`, ...) |
+| `resources/js/pages/`      | Inertia/Vue pages, grouped by `school/`, `portal/` and `messages/`         |
+| `resources/js/components/` | Shared UI components (tables, forms, layouts, status badges)               |
+| `database/migrations/`     | Schema migrations                                                          |
+| `database/seeders/`        | Roles, permissions, settings and local demo data                           |
+| `config/permissions.php`   | Permission catalogue shown in the permission matrix                        |
+| `tests/`                   | Pest feature tests                                                         |
 
 ## Development commands
 
-| Command | Description |
-| --- | --- |
-| `composer run dev` | Start the server, queue worker and Vite together |
-| `npm run build` | Build production assets |
-| `npm run types:check` | Type-check Vue/TypeScript with `vue-tsc` |
-| `npm run check` | Check formatting and lint rules for frontend files |
-| `npm run check:fix` | Fix frontend formatting and lint issues |
-| `composer lint` | Format PHP files with Pint |
-| `composer lint:check` | Check PHP formatting without changing files |
-| `composer types:check` | Run PHPStan |
-| `php artisan test` | Run the Pest test suite |
-| `composer ci:check` | Run frontend checks, type checks and the test suite |
+| Command                | Description                                         |
+| ---------------------- | --------------------------------------------------- |
+| `composer run dev`     | Start the server, queue worker and Vite together    |
+| `npm run build`        | Build production assets                             |
+| `npm run types:check`  | Type-check Vue/TypeScript with `vue-tsc`            |
+| `npm run check`        | Check formatting and lint rules for frontend files  |
+| `npm run check:fix`    | Fix frontend formatting and lint issues             |
+| `composer lint`        | Format PHP files with Pint                          |
+| `composer lint:check`  | Check PHP formatting without changing files         |
+| `composer types:check` | Run PHPStan                                         |
+| `php artisan test`     | Run the Pest test suite                             |
+| `composer ci:check`    | Run frontend checks, type checks and the test suite |

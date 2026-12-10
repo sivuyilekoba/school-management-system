@@ -16,7 +16,7 @@ const props = defineProps<Props>();
 
 <template>
     <div
-        v-if="props.lastPage > 1"
+        v-if="props.total > 0"
         class="flex flex-wrap items-center justify-between gap-3"
     >
         <p class="text-sm text-muted-foreground">
@@ -28,10 +28,14 @@ const props = defineProps<Props>();
             <Button v-if="props.prevUrl" variant="outline" size="sm" as-child>
                 <Link :href="props.prevUrl" preserve-scroll>Previous</Link>
             </Button>
+            <Button v-else variant="outline" size="sm" disabled>
+                Previous
+            </Button>
 
             <Button v-if="props.nextUrl" variant="outline" size="sm" as-child>
                 <Link :href="props.nextUrl" preserve-scroll>Next</Link>
             </Button>
+            <Button v-else variant="outline" size="sm" disabled>Next</Button>
         </div>
     </div>
 </template>

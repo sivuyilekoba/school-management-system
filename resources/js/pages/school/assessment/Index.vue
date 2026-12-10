@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import AssessmentController from '@/actions/App/Http/Controllers/School/AssessmentController';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { index } from '@/routes/school/assessment';
@@ -14,8 +15,17 @@ type ClassRow = {
     assessments_count: number;
 };
 
-defineProps<{
-    classes: ClassRow[];
+type ClassPaginator = {
+    data: ClassRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
+const props = defineProps<{
+    classes: ClassPaginator;
 }>();
 
 defineOptions({
@@ -55,7 +65,7 @@ const columns: DataTableColumn[] = [
 
         <DataTable
             :columns="columns"
-            :rows="classes"
+            :rows="props.classes.data"
             row-key="id"
             caption="Class assessments"
             empty-title="No classes yet."
@@ -82,5 +92,14 @@ const columns: DataTableColumn[] = [
                 </td>
             </template>
         </DataTable>
+
+        <DataPagination
+            :current-page="props.classes.current_page"
+            :last-page="props.classes.last_page"
+            :total="props.classes.total"
+            :prev-url="props.classes.prev_page_url"
+            :next-url="props.classes.next_page_url"
+            item-label="classes"
+        />
     </div>
 </template>

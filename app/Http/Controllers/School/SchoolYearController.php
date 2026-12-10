@@ -21,9 +21,10 @@ class SchoolYearController extends Controller
     {
         $years = SchoolYear::query()
             ->withCount('terms')
-            ->orderByDesc('start_date')
-            ->get()
-            ->map(fn (SchoolYear $year): array => [
+            ->orderBy('name')
+            ->paginate(15)
+            ->withQueryString()
+            ->through(fn (SchoolYear $year): array => [
                 'id' => $year->id,
                 'name' => $year->name,
                 'start_date' => $year->start_date->toDateString(),
@@ -81,14 +82,14 @@ class SchoolYearController extends Controller
             ],
             'terms' => $schoolYear->terms()
                 ->orderBy('start_date')
-                ->get()
-                ->map(fn (Term $term): array => [
+                ->paginate(15, ['*'], 'terms_page')
+                ->withQueryString()
+                ->through(fn (Term $term): array => [
                     'id' => $term->id,
                     'name' => $term->name,
                     'start_date' => $term->start_date->toDateString(),
                     'end_date' => $term->end_date->toDateString(),
-                ])
-                ->all(),
+                ]),
         ]);
     }
 

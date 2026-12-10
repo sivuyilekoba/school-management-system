@@ -58,10 +58,10 @@ test('users with the view permission can list class students', function () {
             ->component('school/courses/students/Index')
             ->where('courseClass.name', 'Mathematics (A)')
             ->where('courseClass.course_id', $course->id)
-            ->has('enrolled', 1)
-            ->where('enrolled.0.id', $enrolled->id)
-            ->has('available', 1)
-            ->where('available.0.id', $available->id));
+            ->has('enrolled.data', 1)
+            ->where('enrolled.data.0.id', $enrolled->id)
+            ->has('available.data', 1)
+            ->where('available.data.0.id', $available->id));
 });
 
 test('users with only the view permission cannot enrol or remove students', function () {
@@ -160,8 +160,8 @@ test('available students can be searched and exclude enrolled students', functio
             'q' => 'Yusuf',
         ]))
         ->assertInertia(fn (Assert $page) => $page
-            ->has('available', 1)
-            ->where('available.0.email', 'yusuf@example.com')
+            ->has('available.data', 1)
+            ->where('available.data.0.email', 'yusuf@example.com')
             ->where('search', 'Yusuf'));
 
     $this->actingAs($this->administrator)
@@ -170,8 +170,8 @@ test('available students can be searched and exclude enrolled students', functio
             'q' => 'Zara',
         ]))
         ->assertInertia(fn (Assert $page) => $page
-            ->has('available', 0)
-            ->has('enrolled', 1));
+            ->has('available.data', 0)
+            ->has('enrolled.data', 1));
 });
 
 test('administrators can remove a student from a class', function () {
@@ -200,5 +200,5 @@ test('the course page shows how many students are enrolled in each class', funct
     $this->actingAs($this->administrator)
         ->get(route('school.courses.edit', $course))
         ->assertInertia(fn (Assert $page) => $page
-            ->where('classes.0.students_count', 2));
+            ->where('classes.data.0.students_count', 2));
 });

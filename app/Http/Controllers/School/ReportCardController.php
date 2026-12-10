@@ -45,7 +45,7 @@ class ReportCardController extends Controller
             return Inertia::render('school/reports/Index', [
                 'schoolYears' => [],
                 'term' => null,
-                'students' => [],
+                'students' => Student::query()->whereKey([])->paginate(15),
             ]);
         }
 
@@ -55,21 +55,22 @@ class ReportCardController extends Controller
             ->withCount('enrolments')
             ->orderBy('surname')
             ->orderBy('first_name')
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
-        $metrics = $this->termMetrics($term, $students);
+        $metrics = $this->termMetrics($term, $students->getCollection());
 
         $reportCards = ReportCard::query()
             ->where('term_id', $term->id)
-            ->whereIn('student_id', $students->modelKeys())
+            ->whereIn('student_id', $students->getCollection()->modelKeys())
             ->get()
             ->keyBy('student_id');
 
         return Inertia::render('school/reports/Index', [
             'schoolYears' => $this->schoolYearOptions($terms),
             'term' => $this->termData($term),
-            'students' => $students
-                ->map(function (Student $student) use ($metrics, $reportCards): array {
+            'students' => $students->through(
+                function (Student $student) use ($metrics, $reportCards): array {
                     $metric = $metrics->get($student->id);
                     $reportCard = $reportCards->get($student->id);
 
@@ -88,8 +89,8 @@ class ReportCardController extends Controller
                             default => 'not_started',
                         },
                     ];
-                })
-                ->values(),
+                },
+            ),
         ]);
     }
 

@@ -26,6 +26,25 @@ defineProps<{
     status?: string;
     canResetPassword: boolean;
 }>();
+
+const demoEmail = 'admin@ribbonedu.com';
+const demoPassword = 'RibbonEdu2026!Deploy7x';
+
+/**
+ * Populate the login form with the shared demo account.
+ */
+function fillDemoCredentials(): void {
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+
+    if (email instanceof HTMLInputElement) {
+        email.value = demoEmail;
+    }
+
+    if (password instanceof HTMLInputElement) {
+        password.value = demoPassword;
+    }
+}
 </script>
 
 <template>
@@ -108,4 +127,43 @@ defineProps<{
             Log in
         </Button>
     </Form>
+
+    <div class="mt-6 rounded-xl border border-dashed bg-muted/40 p-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+                <p
+                    class="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase"
+                >
+                    Demo access
+                </p>
+                <p class="mt-1 text-sm text-muted-foreground">
+                    Use these details to explore the administrator experience.
+                </p>
+            </div>
+
+            <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                @click="fillDemoCredentials"
+            >
+                Fill demo login
+            </Button>
+        </div>
+
+        <dl class="mt-3 space-y-2 text-sm">
+            <div class="flex items-center justify-between gap-3">
+                <dt class="text-muted-foreground">Email</dt>
+                <dd class="font-mono text-xs font-medium">
+                    {{ demoEmail }}
+                </dd>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+                <dt class="text-muted-foreground">Password</dt>
+                <dd class="font-mono text-xs font-medium">
+                    {{ demoPassword }}
+                </dd>
+            </div>
+        </dl>
+    </div>
 </template>

@@ -59,8 +59,17 @@ test('users without the calendar permission cannot list school years', function 
         ->assertForbidden();
 });
 
-test('users with the view permission can list school years', function () {
-    SchoolYear::factory()->count(2)->create();
+test('users with the view permission can list school years in order', function () {
+    SchoolYear::factory()->create([
+        'name' => '2026-2027',
+        'start_date' => '2026-09-01',
+        'end_date' => '2027-06-30',
+    ]);
+    SchoolYear::factory()->create([
+        'name' => '2025-2026',
+        'start_date' => '2025-09-01',
+        'end_date' => '2026-06-30',
+    ]);
 
     Role::findByName('Teacher')->givePermissionTo('calendar.view');
 
@@ -72,7 +81,9 @@ test('users with the view permission can list school years', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/calendar/Index')
-            ->has('years', 2));
+            ->has('years.data', 2)
+            ->where('years.data.0.name', '2025-2026')
+            ->where('years.data.1.name', '2026-2027'));
 });
 
 test('administrators can create a school year', function () {
@@ -181,8 +192,8 @@ test('the school year edit page lists its terms', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/calendar/Edit')
             ->where('year.id', $year->id)
-            ->has('terms', 1)
-            ->where('terms.0.name', 'Term 1'));
+            ->has('terms.data', 1)
+            ->where('terms.data.0.name', 'Term 1'));
 });
 
 test('administrators can create a term within a school year', function () {

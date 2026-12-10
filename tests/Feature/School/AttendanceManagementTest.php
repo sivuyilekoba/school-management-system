@@ -75,8 +75,8 @@ test('users with the view permission can see attendance without recording it', f
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/attendance/Index')
-            ->has('classes', 1)
-            ->where('classes.0.recorded', false));
+            ->has('classes.data', 1)
+            ->where('classes.data.0.recorded', false));
 
     $this->actingAs($teacher)
         ->get(route('school.attendance.show', $courseClass))
@@ -116,21 +116,21 @@ test('the daily overview shows class attendance for a date', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/attendance/Index')
             ->where('date', '2026-11-17')
-            ->has('classes', 1)
-            ->where('classes.0.name', 'Mathematics (A)')
-            ->where('classes.0.students_count', 2)
-            ->where('classes.0.recorded', true)
-            ->where('classes.0.counts.present', 1)
-            ->where('classes.0.counts.absent', 1)
-            ->where('classes.0.counts.late', 0)
-            ->where('classes.0.counts.excused', 0));
+            ->has('classes.data', 1)
+            ->where('classes.data.0.name', 'Mathematics (A)')
+            ->where('classes.data.0.students_count', 2)
+            ->where('classes.data.0.recorded', true)
+            ->where('classes.data.0.counts.present', 1)
+            ->where('classes.data.0.counts.absent', 1)
+            ->where('classes.data.0.counts.late', 0)
+            ->where('classes.data.0.counts.excused', 0));
 
     $this->actingAs($this->administrator)
         ->get(route('school.attendance.index', ['date' => '2026-11-18']))
         ->assertInertia(fn (Assert $page) => $page
             ->where('date', '2026-11-18')
-            ->where('classes.0.recorded', false)
-            ->where('classes.0.counts.present', 0));
+            ->where('classes.data.0.recorded', false)
+            ->where('classes.data.0.counts.present', 0));
 });
 
 test('the register shows existing marks and defaults unmarked students to present', function () {

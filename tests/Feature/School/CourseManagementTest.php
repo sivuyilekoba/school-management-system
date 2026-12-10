@@ -162,7 +162,7 @@ test('the course edit page lists its classes with teachers', function () {
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/courses/Edit')
             ->where('course.name', 'Mathematics')
-            ->has('classes', 1)
-            ->where('classes.0.name', '10A')
-            ->where('classes.0.teacher', 'Ada Lovelace'));
+            ->has('classes.data', 1)
+            ->where('classes.data.0.name', '10A')
+            ->where('classes.data.0.teacher', 'Ada Lovelace'));
 });

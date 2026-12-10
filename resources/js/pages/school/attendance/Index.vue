@@ -2,6 +2,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import AttendanceController from '@/actions/App/Http/Controllers/School/AttendanceController';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
@@ -25,9 +26,18 @@ type ClassRow = {
     counts: AttendanceCounts;
 };
 
+type ClassPaginator = {
+    data: ClassRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
 const props = defineProps<{
     date: string;
-    classes: ClassRow[];
+    classes: ClassPaginator;
 }>();
 
 defineOptions({
@@ -101,7 +111,7 @@ function changeDate(): void {
 
         <DataTable
             :columns="columns"
-            :rows="props.classes"
+            :rows="props.classes.data"
             row-key="id"
             caption="Class attendance"
             empty-title="No classes yet."
@@ -152,5 +162,14 @@ function changeDate(): void {
                 </td>
             </template>
         </DataTable>
+
+        <DataPagination
+            :current-page="props.classes.current_page"
+            :last-page="props.classes.last_page"
+            :total="props.classes.total"
+            :prev-url="props.classes.prev_page_url"
+            :next-url="props.classes.next_page_url"
+            item-label="classes"
+        />
     </div>
 </template>

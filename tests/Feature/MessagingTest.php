@@ -280,7 +280,7 @@ test('opening a conversation marks received messages as read', function () {
     sendDemoMessage($this->teacher, $this->studentUser, 'Second note.', now()->subMinutes(5));
     sendDemoMessage($this->studentUser, $this->teacher, 'My reply.', now()->subMinutes(4), now()->subMinutes(4));
 
-    $this->actingAs($this->studentUser)
+    $response = $this->actingAs($this->studentUser)
         ->get(route('messages.show', $this->teacher))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
@@ -290,6 +290,16 @@ test('opening a conversation marks received messages as read', function () {
             ->where('messages.2.body', 'My reply.')
             ->where('messages.2.outgoing', true)
             ->where('canReply', true));
+
+    $page = $response->viewData('page');
+
+    expect($page['liveProps']['messages']['listeners'][0]['channel'])
+        ->toMatchArray([
+            'name' => 'messages.'.$this->studentUser->id,
+            'type' => 'public',
+        ])
+        ->and($page['liveProps']['messages']['listeners'][0]['events'])
+        ->toContain('message.received');
 
     expect(Message::query()->whereNull('read_at')->count())->toBe(0);
 });

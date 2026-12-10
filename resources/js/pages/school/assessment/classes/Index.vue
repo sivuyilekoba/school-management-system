@@ -2,6 +2,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import AssessmentController from '@/actions/App/Http/Controllers/School/AssessmentController';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
@@ -16,12 +17,21 @@ type AssessmentRow = {
     marks_count: number;
 };
 
+type AssessmentPaginator = {
+    data: AssessmentRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
 const props = defineProps<{
     courseClass: {
         id: number;
         name: string;
     };
-    assessments: AssessmentRow[];
+    assessments: AssessmentPaginator;
     students_count: number;
 }>();
 
@@ -96,7 +106,7 @@ function remove(assessment: AssessmentRow): void {
 
         <DataTable
             :columns="columns"
-            :rows="assessments"
+            :rows="props.assessments.data"
             row-key="id"
             caption="Assessments for this class"
             empty-title="No assessments yet."
@@ -144,5 +154,14 @@ function remove(assessment: AssessmentRow): void {
                 </td>
             </template>
         </DataTable>
+
+        <DataPagination
+            :current-page="props.assessments.current_page"
+            :last-page="props.assessments.last_page"
+            :total="props.assessments.total"
+            :prev-url="props.assessments.prev_page_url"
+            :next-url="props.assessments.next_page_url"
+            item-label="assessments"
+        />
     </div>
 </template>

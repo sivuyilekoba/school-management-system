@@ -7,6 +7,7 @@ use App\Http\Requests\School\SaveAssessmentMarksRequest;
 use App\Http\Requests\School\StoreAssessmentRequest;
 use App\Http\Requests\School\UpdateAssessmentRequest;
 use App\Models\Assessment;
+use App\Models\Course;
 use App\Models\CourseClass;
 use App\Models\Student;
 use Illuminate\Http\RedirectResponse;
@@ -24,17 +25,21 @@ class AssessmentController extends Controller
         $classes = CourseClass::query()
             ->with(['course:id,name', 'staff:id,first_name,surname,preferred_name'])
             ->withCount(['assessments', 'students'])
-            ->get()
-            ->sortBy(fn (CourseClass $courseClass): string => $courseClass->displayName())
-            ->values()
-            ->map(fn (CourseClass $courseClass): array => [
+            ->orderBy(
+                Course::query()
+                    ->select('name')
+                    ->whereColumn('courses.id', 'course_classes.course_id'),
+            )
+            ->orderBy('course_classes.name')
+            ->paginate(15)
+            ->withQueryString()
+            ->through(fn (CourseClass $courseClass): array => [
                 'id' => $courseClass->id,
                 'name' => $courseClass->displayName(),
                 'teacher' => $courseClass->staff?->displayName(),
                 'students_count' => $courseClass->students_count,
                 'assessments_count' => $courseClass->assessments_count,
-            ])
-            ->values();
+            ]);
 
         return Inertia::render('school/assessment/Index', [
             'classes' => $classes,
@@ -52,15 +57,15 @@ class AssessmentController extends Controller
             ->withCount('marks')
             ->orderByDesc('assessed_on')
             ->orderBy('name')
-            ->get()
-            ->map(fn (Assessment $assessment): array => [
+            ->paginate(15)
+            ->withQueryString()
+            ->through(fn (Assessment $assessment): array => [
                 'id' => $assessment->id,
                 'name' => $assessment->name,
                 'assessed_on' => $assessment->assessed_on->toDateString(),
                 'max_score' => (float) $assessment->max_score,
                 'marks_count' => $assessment->marks_count,
-            ])
-            ->values();
+            ]);
 
         return Inertia::render('school/assessment/classes/Index', [
             'courseClass' => $this->courseClassData($courseClass),

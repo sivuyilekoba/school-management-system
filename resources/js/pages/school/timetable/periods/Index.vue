@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
@@ -15,8 +16,17 @@ type PeriodRow = {
     entries_count: number;
 };
 
-defineProps<{
-    periods: PeriodRow[];
+type PeriodPaginator = {
+    data: PeriodRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
+const props = defineProps<{
+    periods: PeriodPaginator;
 }>();
 
 defineOptions({
@@ -66,7 +76,7 @@ const columns: DataTableColumn[] = [
 
         <DataTable
             :columns="columns"
-            :rows="periods"
+            :rows="props.periods.data"
             row-key="id"
             caption="Timetable periods"
             empty-title="No periods yet."
@@ -93,6 +103,15 @@ const columns: DataTableColumn[] = [
                 </td>
             </template>
         </DataTable>
+
+        <DataPagination
+            :current-page="props.periods.current_page"
+            :last-page="props.periods.last_page"
+            :total="props.periods.total"
+            :prev-url="props.periods.prev_page_url"
+            :next-url="props.periods.next_page_url"
+            item-label="periods"
+        />
 
         <div>
             <Link

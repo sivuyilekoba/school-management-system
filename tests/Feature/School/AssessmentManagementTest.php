@@ -104,16 +104,16 @@ test('users with only the view permission cannot change assessments or marks', f
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/assessment/Index')
-            ->has('classes', 1)
-            ->where('classes.0.assessments_count', 1));
+            ->has('classes.data', 1)
+            ->where('classes.data.0.assessments_count', 1));
 
     $this->actingAs($teacher)
         ->get(route('school.assessment.classes.index', $courseClass))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/assessment/classes/Index')
-            ->has('assessments', 1)
-            ->where('assessments.0.marks_count', 1)
+            ->has('assessments.data', 1)
+            ->where('assessments.data.0.marks_count', 1)
             ->where('students_count', 1));
 
     $this->actingAs($teacher)
@@ -162,10 +162,10 @@ test('the assessment overview lists classes with assessment counts', function ()
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/assessment/Index')
-            ->has('classes', 1)
-            ->where('classes.0.name', 'Mathematics (A)')
-            ->where('classes.0.students_count', 0)
-            ->where('classes.0.assessments_count', 2));
+            ->has('classes.data', 1)
+            ->where('classes.data.0.name', 'Mathematics (A)')
+            ->where('classes.data.0.students_count', 0)
+            ->where('classes.data.0.assessments_count', 2));
 });
 
 test('the class page lists its assessments and mark counts', function () {
@@ -194,12 +194,12 @@ test('the class page lists its assessments and mark counts', function () {
             ->component('school/assessment/classes/Index')
             ->where('courseClass.name', 'Mathematics (A)')
             ->where('students_count', 2)
-            ->has('assessments', 2)
-            ->where('assessments.0.name', 'Term 1 test')
-            ->where('assessments.0.assessed_on', '2026-11-17')
-            ->where('assessments.0.max_score', 100)
-            ->where('assessments.0.marks_count', 1)
-            ->where('assessments.1.marks_count', 0));
+            ->has('assessments.data', 2)
+            ->where('assessments.data.0.name', 'Term 1 test')
+            ->where('assessments.data.0.assessed_on', '2026-11-17')
+            ->where('assessments.data.0.max_score', 100)
+            ->where('assessments.data.0.marks_count', 1)
+            ->where('assessments.data.1.marks_count', 0));
 });
 
 test('the create form is prefilled with today', function () {

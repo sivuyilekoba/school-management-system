@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import type { AcceptableValue } from 'reka-ui';
 import { ref } from 'vue';
 import ReportCardController from '@/actions/App/Http/Controllers/School/ReportCardController';
+import DataPagination from '@/components/DataPagination.vue';
 import DataTable from '@/components/DataTable.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import PageHeader from '@/components/PageHeader.vue';
@@ -55,6 +56,15 @@ type StudentRow = {
     status: ReportStatus;
 };
 
+type StudentPaginator = {
+    data: StudentRow[];
+    current_page: number;
+    last_page: number;
+    prev_page_url: string | null;
+    next_page_url: string | null;
+    total: number;
+};
+
 const props = defineProps<{
     schoolYears: SchoolYearOption[];
     term:
@@ -65,7 +75,7 @@ const props = defineProps<{
               };
           })
         | null;
-    students: StudentRow[];
+    students: StudentPaginator;
 }>();
 
 defineOptions({
@@ -199,7 +209,7 @@ function formatPercentage(value: number | null): string {
 
             <DataTable
                 :columns="columns"
-                :rows="students"
+                :rows="props.students.data"
                 row-key="id"
                 caption="Report cards for this term"
                 empty-title="No students are enrolled in any classes yet."
@@ -241,6 +251,15 @@ function formatPercentage(value: number | null): string {
                     </td>
                 </template>
             </DataTable>
+
+            <DataPagination
+                :current-page="props.students.current_page"
+                :last-page="props.students.last_page"
+                :total="props.students.total"
+                :prev-url="props.students.prev_page_url"
+                :next-url="props.students.next_page_url"
+                item-label="students"
+            />
         </template>
     </div>
 </template>

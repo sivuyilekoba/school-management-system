@@ -61,14 +61,17 @@ function submit(): void {
 <template>
     <Head title="New message" />
 
-    <div class="mx-auto flex max-w-2xl flex-col gap-6">
+    <div class="flex flex-col gap-6">
         <PageHeader
             eyebrow="Messages"
             title="New message"
             description="Send a direct message to a member of staff, a student, or a family."
         />
 
-        <form class="space-y-6" @submit.prevent="submit">
+        <form
+            class="mx-auto flex w-full max-w-2xl flex-col gap-6"
+            @submit.prevent="submit"
+        >
             <div class="grid gap-2">
                 <Label for="recipient">To</Label>
                 <Select v-model="recipientId">

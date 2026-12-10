@@ -27,9 +27,9 @@ class ClassEnrolmentController extends Controller
             ->with('family:id,name')
             ->orderBy('surname')
             ->orderBy('first_name')
-            ->get()
-            ->map(fn (Student $student): array => $this->studentData($student))
-            ->values();
+            ->paginate(15, ['*'], 'enrolled_page')
+            ->withQueryString()
+            ->through(fn (Student $student): array => $this->studentData($student));
 
         $available = Student::query()
             ->whereDoesntHave('enrolments', fn (Builder $query): Builder => $query
@@ -45,10 +45,9 @@ class ClassEnrolmentController extends Controller
             ->with('family:id,name')
             ->orderBy('surname')
             ->orderBy('first_name')
-            ->limit(25)
-            ->get()
-            ->map(fn (Student $student): array => $this->studentData($student))
-            ->values();
+            ->paginate(15, ['*'], 'available_page')
+            ->withQueryString()
+            ->through(fn (Student $student): array => $this->studentData($student));
 
         return Inertia::render('school/courses/students/Index', [
             'courseClass' => [

@@ -64,9 +64,9 @@ test('administrators can list periods in time order', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('school/timetable/periods/Index')
-            ->has('periods', 2)
-            ->where('periods.0.name', 'Period 1')
-            ->where('periods.1.name', 'Period 2'));
+            ->has('periods.data', 2)
+            ->where('periods.data.0.name', 'Period 1')
+            ->where('periods.data.1.name', 'Period 2'));
 });
 
 test('administrators can create a period', function () {

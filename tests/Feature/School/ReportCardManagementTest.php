@@ -225,18 +225,18 @@ test('the report card index summarises the chosen term', function () {
             ->component('school/reports/Index')
             ->where('term.id', $term->id)
             ->where('term.name', 'Term 1')
-            ->has('students', 2)
-            ->where('students.0.name', 'Amara Aardvark')
-            ->where('students.0.classes_count', 1)
-            ->where('students.0.average', 80)
-            ->where('students.0.attendance.present', 1)
-            ->where('students.0.attendance.total', 1)
-            ->where('students.0.status', 'published')
-            ->where('students.1.name', 'Zara Zebra')
-            ->where('students.1.average', 60)
-            ->where('students.1.attendance.absent', 1)
-            ->where('students.1.attendance.total', 1)
-            ->where('students.1.status', 'draft'));
+            ->has('students.data', 2)
+            ->where('students.data.0.name', 'Amara Aardvark')
+            ->where('students.data.0.classes_count', 1)
+            ->where('students.data.0.average', 80)
+            ->where('students.data.0.attendance.present', 1)
+            ->where('students.data.0.attendance.total', 1)
+            ->where('students.data.0.status', 'published')
+            ->where('students.data.1.name', 'Zara Zebra')
+            ->where('students.data.1.average', 60)
+            ->where('students.data.1.attendance.absent', 1)
+            ->where('students.data.1.attendance.total', 1)
+            ->where('students.data.1.status', 'draft'));
 });
 
 test('the index defaults to the term containing today and groups terms by year', function () {
